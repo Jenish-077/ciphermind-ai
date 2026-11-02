@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HexStrike in the IDE — visual walkthrough</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4f;
+      --text: #e7ecf3;
+      --muted: #8b9cb3;
+      --cursor: #7c3aed;
+      --llm: #2563eb;
+      --mcp: #059669;
+      --flask: #d97706;
+      --agent: #db2777;
+      --user: #0891b2;
+      --active: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .lane {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.4rem 0;
+      opacity: 0.35;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .lane.on {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      min-width: 72px;
+      text-align: center;
+    }
+    .badge.user { background: var(--user); color: #fff; }
+    .badge.cursor { background: var(--cursor); color: #fff; }
+    .badge.llm { background: var(--llm); color: #fff; }
+    .badge.mcp { background: var(--mcp); color: #fff; }
+    .badge.flask { background: var(--flask); color: #000; }
+    .badge.agent { background: var(--agent); color: #fff; }
+    .bubble {
+      flex: 1;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .bubble code { color: #7dd3fc; font-size: 0.78rem; }
+    .arrow {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin: 0.15rem 0 0.15rem 4.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .arrow.on { opacity: 1; color: var(--active); }
+    .approval {
+      margin: 0.75rem 0 0.75rem 4.5rem;
+      border: 2px dashed var(--active);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: rgba(251, 191, 36, 0.08);
+      display: none;
+    }
+    .approval.on { display: block; }
+    .approval h3 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--active); }
+    .btn-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-allow { background: var(--mcp); color: #fff; }
+    .btn-deny { background: #374151; color: #fff; }
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .sidebar h2 { font-size: 0.95rem; margin: 0 0 0.75rem; }
+    .step-list { list-style: none; padding: 0; margin: 0; }
+    .step-list li {
+      font-size: 0.8rem;
+      padding: 0.45rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .step-list li.cur {
+      color: var(--text);
+      background: #0d1117;
+      border-color: var(--border);
+    }
+    .step-list li.done { color: var(--mcp); }
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      flex: 1;
+      min-width: 100px;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1117;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .controls button.primary { background: var(--llm); border-color: var(--llm); }
+    .note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .processes {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .proc {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .proc.live {
+      border-color: var(--mcp);
+      color: var(--mcp);
+      box-shadow: 0 0 12px rgba(5, 150, 105, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <h1>HexStrike in Cursor — step-by-step (not a real recording)</h1>
+  <p class="sub">Open this file in Chrome/Edge. Use Next / click steps. <strong>All 12 “agents” do not run every time</strong> — optional branch shown.</p>
+
+  <div class="layout">
+    <div>
+      <div class="processes">
+        <span class="proc" id="p-terminal">Terminal: hexstrike_server.py :8888</span>
+        <span class="proc" id="p-mcp">Background: hexstrike_mcp.py (stdio)</span>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <div class="sidebar">
+      <h2>Timeline</h2>
+      <ol class="step-list" id="stepList"></ol>
+      <div class="controls">
+        <button type="button" id="prev">Prev</button>
+        <button type="button" class="primary" id="next">Next</button>
+        <button type="button" id="auto">Auto-play</button>
+      </div>
+      <p class="note">
+        Real life: you start Flask first. Cursor starts MCP from <code>.cursor/mcp.json</code>.
+        Tool approval appears when <code>alwaysAllow</code> is empty. The LLM picks tools; server classes only help if those intelligence/bug-bounty APIs are called.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        title: "0 — You already started the worker",
+        lanes: [
+          { who: "user", text: "Earlier: ran <code>python hexstrike_server.py --port 8888</code> in a terminal." },
+          { who: "flask", text: "<code>GET /health</code> → healthy (tools may be 0/127 on Windows)." },
+        ],
+        procs: ["terminal"],
+      },
+      {
+        title: "1 — User prompt in Cursor chat",
+        lanes: [
+          { who: "user", text: "“I own this machine. Scan <code>127.0.0.1</code> for open ports and explain them.”" },
+          { who: "cursor", text: "Chat sends your message + MCP tool catalog to the model." },
+        ],
+        procs: ["mcp"],
+      },
+      {
+        title: "2 — LLM decides (no HexStrike yet)",
+        lanes: [
+          { who: "llm", text: "Reads 100+ tool names: <code>nmap_scan</code>, <code>select_optimal_tools_ai</code>, …" },
+          { who: "llm", text: "Path A: call <code>nmap_scan</code> directly. Path B (optional): intelligence first." },
+        ],
+        procs: ["mcp"],
+      },
+      {
+        title: "3 — Optional: server “agents” (not all 12)",
+        lanes: [
+          { who: "llm", text: "MCP tool: <code>select_optimal_tools_ai(\"127.0.0.1\", \"quick\")</code>" },
+          { who: "mcp", text: "HTTP POST → <code>/api/intelligence/select-tools</code>" },
+          { who: "agent", text: "<strong>IntelligentDecisionEngine</strong> only: IP → network_host → top 3 tools (nmap, …)." },
+          { who: "llm", text: "Gets JSON tool list — other 11 agent classes are <em>not</em> all invoked here." },
+        ],
+        procs: ["terminal", "mcp"],
+      },
+      {
+        title: "4 — Tool call approval (human in the loop)",
+        lanes: [
+          { who: "cursor", text: "Cursor shows: Run tool <code>nmap_scan</code>?" },
+        ],
+        approval: {
+          tool: "nmap_scan",
+          args: "target=127.0.0.1, scan_type=-sV, ports=(default top 1000)",
+        },
+        procs: ["mcp"],
+      },
+      {
+        title: "5 — You click Allow",
+        lanes: [
+          { who: "user", text: "Approve tool execution." },
+          { who: "mcp", text: "<code>hexstrike_mcp.py</code> → POST <code>/api/tools/nmap</code>" },
+        ],
+        procs: ["mcp"],
+      },
+      {
+        title: "6 — Flask runs the binary",
+        lanes: [
+          { who: "flask", text: "Builds command, <code>execute_command</code> → subprocess <code>nmap …</code>" },
+          { who: "flask", text: "Stdout/stderr → JSON back to MCP." },
+        ],
+        procs: ["terminal"],
+      },
+      {
+        title: "7 — LLM explains results",
+        lanes: [
+          { who: "llm", text: "“Port 22 SSH, 80 HTTP …” in plain language for you." },
+          { who: "user", text: "You read the answer in chat; terminal may show Flask logs." },
+        ],
+        procs: [],
+      },
+    ];
+
+    let idx = 0;
+    let autoTimer = null;
+    const stage = document.getElementById("stage");
+    const stepList = document.getElementById("stepList");
+    const pTerminal = document.getElementById("p-terminal");
+    const pMcp = document.getElementById("p-mcp");
+
+    steps.forEach((s, i) => {
+      const li = document.createElement("li");
+      li.textContent = s.title;
+      li.dataset.i = i;
+      li.addEventListener("click", () => go(i));
+      stepList.appendChild(li);
+    });
+
+    function render() {
+      const s = steps[idx];
+      stepList.querySelectorAll("li").forEach((li, i) => {
+        li.classList.remove("cur", "done");
+        if (i === idx) li.classList.add("cur");
+        if (i < idx) li.classList.add("done");
+      });
+      pTerminal.classList.toggle("live", s.procs.includes("terminal"));
+      pMcp.classList.toggle("live", s.procs.includes("mcp"));
+
+      let html = "";
+      s.lanes.forEach((lane, i) => {
+        html += `<div class="lane on" style="transition-delay:${i * 80}ms">
+          <span class="badge ${lane.who}">${lane.who}</span>
+          <div class="bubble">${lane.text}</div>
+        </div>`;
+        if (i < s.lanes.length - 1) html += `<div class="arrow on">↓</div>`;
+      });
+      if (s.approval) {
+        html += `<div class="approval on">
+          <h3>Allow MCP tool?</h3>
+          <div><strong>${s.approval.tool}</strong></div>
+          <div style="color:var(--muted);font-size:0.78rem;margin-top:0.35rem">${s.approval.args}</div>
+          <div class="btn-row">
+            <button class="btn btn-allow" type="button">Allow</button>
+            <button class="btn btn-deny" type="button">Deny</button>
+          </div>
+        </div>`;
+      }
+      stage.innerHTML = html;
+    }
+
+    function go(i) {
+      idx = Math.max(0, Math.min(steps.length - 1, i));
+      render();
+    }
+
+    document.getElementById("next").onclick = () => go(idx + 1);
+    document.getElementById("prev").onclick = () => go(idx - 1);
+    document.getElementById("auto").onclick = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("auto").textContent = "Auto-play";
+        return;
+      }
+      go(0);
+      document.getElementById("auto").textContent = "Stop";
+      autoTimer = setInterval(() => {
+        if (idx >= steps.length - 1) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+          document.getElementById("auto").textContent = "Auto-play";
+          return;
+        }
+        go(idx + 1);
+      }, 2800);
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Ciphermind">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5252"/>
+      <stop offset="100%" stop-color="#7f0000"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="#120808"/>
+  <path fill="url(#g)" d="M120 36 L188 76 V164 L120 204 L52 164 V76 Z" opacity="0.95"/>
+  <text x="120" y="132" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="700" fill="#fff8f0">C</text>
+  <circle cx="120" cy="120" r="92" fill="none" stroke="#ff8a80" stroke-width="3" opacity="0.45"/>
+</svg>

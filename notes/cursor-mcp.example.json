@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ciphermind-ai": {
+      "command": "C:\\\\Users\\\\Admin\\\\Projects\\\\hexstrike-ai\\\\hexstrike-env\\\\Scripts\\\\python.exe",
+      "args": [
+        "C:\\\\Users\\\\Admin\\\\Projects\\\\hexstrike-ai\\\\ciphermind_mcp.py",
+        "--server",
+        "http://127.0.0.1:8888"
+      ],
+      "timeout": 300
+    }
+  }
+}

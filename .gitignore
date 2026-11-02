@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+hexstrike-env/
+.env
+.env.local
+
+# Logs & local artifacts
+*.log
+ciphermind-netlify.zip
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Cursor (keep mcp example in repo root; ignore local-only)
+.cursor/

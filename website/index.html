@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ciphermind runs your security CLI tools from Cursor and Claude over MCP. Local Flask worker, no cloud execution." />
+  <meta name="theme-color" content="#f4f1ea" />
+  <title>Ciphermind</title>
+  <link rel="icon" href="assets/ciphermind-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>window.CIPHERMIND_API = "";</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">Ciphermind <span>local MCP worker</span></a>
+      <nav class="header-nav" aria-label="Site">
+        <a href="#what">What it does</a>
+        <a href="#setup">Setup</a>
+        <a href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div>
+        <p class="kicker">MCP · Flask · your machine</p>
+        <h1>Your agent calls <em>nmap</em>, not a black-box API.</h1>
+        <p class="lede">
+          Ciphermind is a bridge: Cursor or Claude talks MCP, a small Python server on
+          <code>127.0.0.1:8888</code> runs the same commands you would type—nuclei, gobuster, rustscan, the lot.
+          Output is trimmed so the model can actually read it.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#setup">Install locally</a>
+          <a class="btn btn-ghost" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p id="api-note" class="api-note" role="status">Checking whether the worker is up…</p>
+      </div>
+
+      <aside class="terminal" aria-label="Example session">
+        <div class="terminal-bar"><i></i><i></i><i></i> cursor · ciphermind-ai</div>
+        <div class="terminal-body">
+          <span class="row"><span class="ln">1</span><span class="cm"># you in chat</span></span>
+          <span class="row"><span class="ln">2</span>scan 10.0.0.5 — ports and versions, I own the box</span>
+          <span class="row"><span class="ln">3</span></span>
+          <span class="row"><span class="ln">4</span><span class="cm"># MCP → POST /api/tools/nmap</span></span>
+          <span class="row"><span class="ln">5</span><span class="kw">$</span> nmap -sV -T4 -Pn 10.0.0.5</span>
+          <span class="row"><span class="ln">6</span><span class="ok">22/tcp  open  ssh</span></span>
+          <span class="row"><span class="ln">7</span><span class="ok">443/tcp open  https</span></span>
+          <span class="row"><span class="ln">8</span><span class="cm">"cached": false · "output_truncated": false</span></span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="what" class="section shell">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p>Nothing runs in our cloud. The repo is a worker plus an MCP shim—rough edges included, because it’s a lab tool.</p>
+      </div>
+
+      <article class="feature-row">
+        <div class="feature-label">Bridge</div>
+        <div>
+          <h3>Two processes, one habit</h3>
+          <p>Start <code>ciphermind_server.py</code>, point MCP at <code>ciphermind_mcp.py</code>. The agent sees tool names; the server sees shell commands. Same pattern as before, renamed.</p>
+        </div>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-label">Recovery</div>
+        <div>
+          <h3>When nmap chokes, try rustscan once</h3>
+          <p>Optional auto-fallback (off by default): nmap→rustscan, gobuster→feroxbuster, nuclei→nikto. One hop, logged in the JSON so you know what ran.</p>
+        </div>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-label">Cache</div>
+        <div>
+          <h3>Repeat scans say so</h3>
+          <p>Responses include <code>"cached": true|false</code>. Pass <code>use_cache: false</code> on nmap, gobuster, or nuclei when you need a fresh run for a retest.</p>
+        </div>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-label">Limits</div>
+        <div>
+          <h3>Bounded stdout</h3>
+          <p>Long tool output is cut before it hits the agent context, with the original byte count attached. The scan still runs to completion on disk.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="setup" class="section shell">
+      <div class="section-head">
+        <h2>Setup</h2>
+        <p>This page is static (Netlify or otherwise). The worker always lives on hardware you control.</p>
+      </div>
+
+      <ol class="setup-list">
+        <li>
+          <strong>Dependencies</strong>
+          <pre class="code">git clone https://github.com/0x4m4/hexstrike-ai.git
+cd hexstrike-ai
+pip install -r requirements.txt</pre>
+        </li>
+        <li>
+          <strong>Run the worker</strong>
+          <pre class="code">python ciphermind_server.py --port 8888
+# Windows: scripts\start-ciphermind.ps1</pre>
+        </li>
+        <li>
+          <strong>Wire Cursor MCP</strong>
+          <pre class="code">{
+  "mcpServers": {
+    "ciphermind-ai": {
+      "command": "python",
+      "args": [
+        "C:/path/ciphermind_mcp.py",
+        "--server",
+        "http://127.0.0.1:8888"
+      ],
+      "timeout": 300
+    }
+  }
+}</pre>
+        </li>
+        <li>
+          <strong>Sanity check</strong>
+          <pre class="code">curl http://127.0.0.1:8888/health</pre>
+        </li>
+      </ol>
+
+      <div class="two-col-note" style="margin-top: 2rem;">
+        <p style="color: var(--ink-soft); font-size: 0.95rem;">
+          Full deploy notes: <code>DEPLOY.md</code> in the repo. Docker Compose works if you prefer a container for the worker only.
+        </p>
+        <p style="color: var(--ink-soft); font-size: 0.95rem;">
+          Only test targets you’re allowed to. The landing page doesn’t execute scans—it just documents how the pieces connect.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>Ciphermind — renamed fork of the HexStrike-shaped MCP stack.</p>
+    <p class="footer-links">
+      <a href="#setup">Setup</a>
+      <a href="https://github.com/0x4m4/hexstrike-ai">GitHub</a>
+    </p>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

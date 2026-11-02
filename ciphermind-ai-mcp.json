@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "ciphermind-ai": {
+      "command": "python3",
+      "args": [
+        "/path/to/ciphermind_mcp.py",
+        "--server",
+        "http://127.0.0.1:8888"
+      ],
+      "description": "Ciphermind v6.0 — MCP cybersecurity automation (150+ tools)",
+      "timeout": 300,
+      "alwaysAllow": []
+    }
+  }
+}

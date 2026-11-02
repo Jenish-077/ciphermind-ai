@@ -1,0 +1,9 @@
+hexstrike-env/
+__pycache__/
+*.pyc
+.git/
+.cursor/
+notes/
+*.log
+hexstrike-env
+mini_hexstrike/
