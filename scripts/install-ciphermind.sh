@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VENV="$ROOT/hexstrike-env"
+VENV="$ROOT/ciphermind-env"
 PY="$VENV/bin/python"
 
 echo "Ciphermind install -> $ROOT"

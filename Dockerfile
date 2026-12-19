@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY hexstrike_server.py hexstrike_mcp.py ciphermind_server.py ciphermind_mcp.py ./
+COPY ciphermind_server.py ciphermind_mcp.py ./
 COPY website ./website
 COPY assets ./assets
 

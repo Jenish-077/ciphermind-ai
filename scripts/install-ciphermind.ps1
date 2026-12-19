@@ -6,7 +6,7 @@
 $ErrorActionPreference = "Stop"
 $Root = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
 
-$Venv = Join-Path $Root "hexstrike-env"
+$Venv = Join-Path $Root "ciphermind-env"
 $Py = Join-Path $Venv "Scripts\python.exe"
 
 Write-Host "Ciphermind install -> $Root"

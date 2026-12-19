@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="$ROOT/hexstrike-env/bin/python"
+PY="$ROOT/ciphermind-env/bin/python"
 PORT="${CIPHERMIND_PORT:-8888}"
 
 if [[ ! -x "$PY" ]]; then

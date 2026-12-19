@@ -1,9 +1,9 @@
 # Ciphermind MCP Agents v6.0
 #
 # INSTALLATION:
-# python3 -m venv hexstrike-env
-# source hexstrike-env/bin/activate   # Linux/Mac
-# hexstrike-env\Scripts\activate      # Windows
+# python3 -m venv ciphermind-env
+# source ciphermind-env/bin/activate   # Linux/Mac
+# ciphermind-env\Scripts\activate      # Windows
 # pip install -r requirements.txt
 # python ciphermind_server.py
 #
@@ -45,7 +45,7 @@ bcrypt==4.0.1                   # Pin bcrypt version for passlib compatibility (
 # EXTERNAL SECURITY TOOLS (150+ Tools - Install separately)
 # ============================================================================
 #
-# HexStrike v6.0 integrates with 150+ external security tools that must be
+# Ciphermind v6.0 integrates with 150+ external security tools that must be
 # installed separately from their official sources:
 #
 # 🔍 Network & Reconnaissance (25+ tools):

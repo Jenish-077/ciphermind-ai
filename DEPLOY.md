@@ -11,14 +11,14 @@ Complete steps to run Ciphermind locally, in Docker, and with Cursor / Claude MC
 ## 1. Quick install (Windows)
 
 ```powershell
-cd C:\path\to\hexstrike-ai
+cd C:\path\to\ciphermind-ai
 powershell -ExecutionPolicy Bypass -File scripts\install-ciphermind.ps1
 ```
 
 ## 2. Quick install (Linux / macOS)
 
 ```bash
-cd /path/to/hexstrike-ai
+cd /path/to/ciphermind-ai
 chmod +x scripts/*.sh
 ./scripts/install-ciphermind.sh
 ```
@@ -63,9 +63,9 @@ Example (Windows):
 {
   "mcpServers": {
     "ciphermind-ai": {
-      "command": "C:\\path\\hexstrike-env\\Scripts\\python.exe",
+      "command": "C:\\path\\ciphermind-env\\Scripts\\python.exe",
       "args": [
-        "C:\\path\\hexstrike-ai\\ciphermind_mcp.py",
+        "C:\\path\\ciphermind-ai\\ciphermind_mcp.py",
         "--server",
         "http://127.0.0.1:8888"
       ],
@@ -96,16 +96,15 @@ See [`.env.example`](.env.example).
 | `CIPHERMIND_AUTO_TOOL_FALLBACK` | `0` | Auto-run mapped fallback tools on failure |
 | `CIPHERMIND_MAX_TOOL_OUTPUT_BYTES` | `65536` | Max stdout+stderr in JSON responses |
 
-Legacy `HEXSTRIKE_*` names are still read if `CIPHERMIND_*` is unset.
 
-## 8. File map (Ciphermind vs legacy names)
+## 8. File map
 
-| Ciphermind | Legacy (still supported) |
-|------------|---------------------------|
-| `ciphermind_server.py` | `hexstrike_server.py` |
-| `ciphermind_mcp.py` | `hexstrike_mcp.py` |
-| `ciphermind-ai-mcp.json` | `hexstrike-ai-mcp.json` |
-| `ciphermind.log` | `hexstrike.log` |
+| File | Role |
+|------|------|
+| `ciphermind_server.py` | Flask API server |
+| `ciphermind_mcp.py` | FastMCP client |
+| `ciphermind-ai-mcp.json` | MCP configuration template |
+| `ciphermind.log` | Runtime log file |
 
 ## 9. Production notes
 
@@ -120,4 +119,4 @@ Legacy `HEXSTRIKE_*` names are still read if `CIPHERMIND_*` is unset.
 | MCP tools fail | Confirm `curl http://127.0.0.1:8888/health` |
 | Landing page 404 JSON | Ensure `website/index.html` exists in repo |
 | Missing CLI tool | Install tool; check `/health` `tools_status` |
-| Old MCP name | Use `ciphermind-ai`, not `hexstrike-ai` |
+| MCP server name | Use `ciphermind-ai` |

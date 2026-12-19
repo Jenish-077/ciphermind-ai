@@ -11,7 +11,7 @@ The **marketing site** is static HTML in [`website/`](website/). The Python API 
 ### Create the zip (Windows)
 
 ```powershell
-cd C:\Users\Admin\Projects\hexstrike-ai
+cd C:\Users\Admin\Projects\ciphermind-ai
 powershell -ExecutionPolicy Bypass -File scripts\pack-netlify.ps1
 ```
 
@@ -30,7 +30,7 @@ Upload `ciphermind-netlify.zip`.
 
 ```bash
 npm install -g netlify-cli
-cd /path/to/hexstrike-ai
+cd /path/to/ciphermind-ai
 netlify deploy --prod --dir=website
 ```
 
@@ -56,6 +56,6 @@ website/
 
 ## What not to upload
 
-Do not deploy `hexstrike-env/`, `hexstrike_server.py`, or Docker images to Netlify for this site—they belong on a compute host, not static hosting.
+Do not deploy `ciphermind-env/`, `ciphermind_server.py`, or Docker images to Netlify for this site—they belong on a compute host, not static hosting.
 
 See [DEPLOY.md](DEPLOY.md) for the full API + MCP setup.
