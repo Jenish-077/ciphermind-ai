@@ -715,63 +715,9 @@ python3 ciphermind_server.py --port 8888 --debug
 
 ---
 
-## License
 
-MIT License - see LICENSE file for details.
 
----
 
-## Author
-
-**m0x4m4** - [www.0x4m4.com](https://www.0x4m4.com) | [Ciphermind](https://github.com/Jenish-077/ciphermind-ai)
-
----
-
-## Owned & Developed By
-
-<p align="center">
-  <strong>Ciphermind is owned and developed by OTT Cybersecurity LLC</strong>
-</p>
-
-<p align="center">
-  <a href="https://overthetop.ae/">
-    <img src="assets/ott-logo.png" alt="OTT Cybersecurity LLC Logo" width="150" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://overthetop.ae/">
-    <img src="https://img.shields.io/badge/Visit-overthetop.ae-E11D2E?style=for-the-badge&logo=shield&logoColor=white" alt="Visit overthetop.ae" />
-  </a>
-</p>
-
----
-
-## Official Sponsor
-
-<p align="center">
-  <strong>Sponsored By LeaksAPI - Live Dark Web Data leak checker</strong>
-</p>
-
-<p align="center">
-  <a href="https://leak-check.net">
-    <img src="assets/leaksapi-logo.png" alt="LeaksAPI Logo" width="150" />
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://leak-check.net">
-    <img src="assets/leaksapi-banner.png" alt="LeaksAPI Banner" width="450" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://leak-check.net">
-    <img src="https://img.shields.io/badge/Visit-leak--check.net-00D4AA?style=for-the-badge&logo=shield&logoColor=white" alt="Visit leak-check.net" />
-  </a>
-</p>
-
----
-
-<div align="center">
 
 ## 🌟 **Star History**
 
